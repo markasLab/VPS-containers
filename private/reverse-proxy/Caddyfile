@@ -1,0 +1,68 @@
+(vpn_routing) {
+	bind 10.42.42.43
+	tls {
+		dns cloudflare {env.CF_API_TOKEN}
+	}
+
+	@wg_clients remote_ip 10.42.42.42
+	handle @wg_clients {
+		reverse_proxy {args[0]}
+	}
+	respond 403
+}
+
+photos.{$MY_DOMAIN} {
+	import vpn_routing immich-server:2283	
+}
+
+museum.{$MY_DOMAIN} {
+	import vpn_routing museum:8080	
+}
+
+ente.{$MY_DOMAIN} {
+	import vpn_routing my-ente-web-1:3000
+}
+
+albums.ente.{$MY_DOMAIN} {
+	import vpn_routing my-ente-web-1:3002
+}
+
+embed.ente.{$MY_DOMAIN} {
+	import vpn_routing my-ente-web-1:3006
+}
+
+photobook.ente.{$MY_DOMAIN} {
+	import vpn_routing my-ente-web-1:3014
+}
+
+locker.ente.{$MY_DOMAIN} {
+	import vpn_routing my-ente-web-1:3005
+}
+
+paste.ente.{$MY_DOMAIN} {
+	import vpn_routing my-ente-web-1:3008
+}
+
+cast.ente.{$MY_DOMAIN} {
+	import vpn_routing my-ente-web-1:3004
+}
+
+accounts.ente.{$MY_DOMAIN} {
+	import vpn_routing my-ente-web-1:3001
+}
+
+memories.ente.{$MY_DOMAIN} {
+	import vpn_routing my-ente-web-1:3010
+}
+
+bucket.ente.{$MY_DOMAIN} {
+	import vpn_routing my-ente-minio-1:3200
+}
+
+minio.ente.{$MY_DOMAIN} {
+	import vpn_routing my-ente-minio-1:3201
+}
+
+nutrition.{$MY_DOMAIN} {
+	import vpn_routing nutritrace:3001
+}

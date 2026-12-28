@@ -1,0 +1,14 @@
+services:
+  watchtower:
+    image: nickfedor/watchtower:latest
+    container_name: watchtower
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - WATCHTOWER_CLEANUP=true
+      - WATCHTOWER_SCHEDULE=0 25 4 * * * # Run at 4:25 AM daily
+      # Set to true if you want ALL containers to be notify-only:
+      - WATCHTOWER_MONITOR_ONLY=false
+      # Uses Shoutrrr URLs (supports Discord, Telegram, Ntfy, Email, etc.)
+      # - WATCHTOWER_NOTIFICATION_URL=discord://token@webhookid

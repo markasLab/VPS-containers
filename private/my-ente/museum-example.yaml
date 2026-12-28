@@ -1,0 +1,60 @@
+db:
+      host: postgres
+      port: 5432
+      name: db_name_in_compose
+      user: user_name_in_compose
+      password: password_in_compose
+
+s3:
+      # These defaults apply to all buckets and can be overridden per bucket.
+      # Set this to false for external buckets or buckets using SSL.
+      are_local_buckets: false
+      # Set this to false for subdomain-style URLs. Keep it true for MinIO with SSL.
+      use_path_style_urls: true
+      b2-eu-cen:
+         # Uncomment to override the defaults for this bucket.
+         # are_local_buckets: true
+         # use_path_style_urls: true
+         key: some_user
+         secret: secret
+         endpoint: https://bucket.ente.domain.tld
+         region: eu-central-2
+         bucket: b2-eu-cen
+      wasabi-eu-central-2-v3:
+         # are_local_buckets: true
+         # use_path_style_urls: true
+         key: some_user
+         secret: secret
+         endpoint: localhost:3200
+         region: eu-central-2
+         bucket: wasabi-eu-central-2-v3
+         compliance: false
+      scw-eu-fr-v3:
+         # are_local_buckets: true
+         # use_path_style_urls: true
+         key: some_user
+         secret: secret
+         endpoint: localhost:3200
+         region: eu-central-2
+         bucket: scw-eu-fr-v3
+
+# Specify the base endpoints for various web apps you're running.
+apps:
+  public-albums: https://albums.ente.domain.tld
+    embed-albums: https://embed.ente.domain.tld
+    photobook: https://photobook.ente.domain.tld
+    public-locker: https://locker.ente.domain.tld
+    public-paste: https://paste.ente.domain.tld
+    cast: https://cast.ente.domain.tld
+    accounts: https://accounts.ente.domain.tld
+    public-memories: https://memories.ente.domain.tld
+
+key:
+      encryption: Rad3XPDFWCACbXm268zFkOukqhTteyb3KnKMw+HHU+g=
+      hash: UjOM+xhEzwLSkACsq0JC9Y6l313WT0fHW4kDsxDuifEtDpQQ5BP2FZAHSRs8wFZ5gwiCh9k3L34YEaLe+SwopA==
+
+jwt:
+      secret: secret
+
+# internal:
+#       admin: admin_id_digits

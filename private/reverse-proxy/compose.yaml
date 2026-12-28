@@ -1,0 +1,22 @@
+services:
+  private-caddy:
+    image: caddy-cloudflare:latest
+    container_name: private-caddy
+    environment:
+      - CF_API_TOKEN=${CF_API_TOKEN}
+      - MY_DOMAIN=${MY_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - private-caddy_data:/data
+      - private-caddy_config:/config
+    networks:
+      wg-easy_wg:
+        ipv4_address: 10.42.42.43
+
+networks:
+  wg-easy_wg:
+    external: true
+
+volumes:
+  private-caddy_data:
+  private-caddy_config:

@@ -1,0 +1,11 @@
+.env
+
+private/immich/library/
+private/immich/postgres/
+
+private/reverse-proxy/cloudflare/
+
+private/nutritrace/data/
+
+private/my-ente/data/
+private/my-ente/museum.yaml
